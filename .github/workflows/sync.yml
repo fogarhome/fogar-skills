@@ -1,0 +1,44 @@
+# Reusable workflow: each Fogar repo calls this to pull the shared skills in and open a PR.
+# Caller example: templates/fogar-skills-sync.yml
+name: fogar-skills sync
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: fogar-skills ref to install
+        type: string
+        default: main
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: fogarhome/fogar-skills
+          ref: ${{ inputs.ref }}
+          path: .fogar-skills-src
+
+      - name: Install shared skills
+        run: |
+          ref=$(git -C .fogar-skills-src rev-parse HEAD)
+          python3 .fogar-skills-src/scripts/install.py --target . --central-ref "$ref"
+          rm -rf .fogar-skills-src
+
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/fogar-skills-sync
+          delete-branch: true
+          commit-message: "chore: sync shared agent skills from fogar-skills"
+          title: "chore: sync shared agent skills"
+          body: |
+            Automatic update of the shared skills in `.claude/skills`, `.claude/agents`,
+            and the managed blocks in `AGENTS.md` / `CLAUDE.md`.
+            Source: https://github.com/fogarhome/fogar-skills
+          labels: agent-skills

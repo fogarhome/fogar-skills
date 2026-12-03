@@ -1,0 +1,19 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check.py
+      - name: Dry-run install into an empty repo
+        run: |
+          mkdir /tmp/probe && git -C /tmp/probe init -q
+          python3 scripts/install.py --target /tmp/probe
+          test -f /tmp/probe/.claude/skills/code-review/SKILL.md
+          grep -q "BEGIN:fogar-skills" /tmp/probe/AGENTS.md

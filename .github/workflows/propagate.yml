@@ -1,0 +1,27 @@
+# On every change to main, ask each consumer repo to sync now instead of waiting for Monday.
+# Needs secret FOGAR_SKILLS_DISPATCH_TOKEN (fine-grained PAT, Contents: read/write on the
+# consumer repos). Without it this job just logs and exits; the weekly schedule still works.
+name: propagate
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**", "agents/**", "sets.json", "scripts/install.py"]
+  workflow_dispatch:
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    env:
+      TOKEN: ${{ secrets.FOGAR_SKILLS_DISPATCH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dispatch to consumers
+        run: |
+          if [ -z "$TOKEN" ]; then echo "No FOGAR_SKILLS_DISPATCH_TOKEN; consumers will sync on schedule."; exit 0; fi
+          for repo in $(jq -r 'keys[] | select(startswith("_") | not)' consumers.json); do
+            echo "-> $repo"
+            curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$repo/dispatches" -d '{"event_type":"fogar-skills-updated"}' \
+              || echo "::warning::dispatch to $repo failed"
+          done

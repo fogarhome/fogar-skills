@@ -1,0 +1,90 @@
+{
+  "_comment": "Each repo picks sets in its .fogar-skills.json. 'routing' feeds the AGENTS.md table (only rows whose skills are installed are shown).",
+  "sets": {
+    "ponytail": {
+      "skills": ["ponytail", "ponytail-review", "ponytail-audit", "ponytail-debt", "ponytail-gain", "ponytail-help"],
+      "agents": [],
+      "rules": ["ponytail"]
+    },
+    "review": {
+      "skills": ["repo-audit", "code-review", "architecture", "tech-debt", "testing-strategy", "property-based-testing", "mutation-testing", "skill-scout"],
+      "agents": []
+    },
+    "security": {
+      "skills": ["security-audit", "differential-review", "sharp-edges", "entry-point-analyzer", "variant-analysis", "fp-check", "supply-chain-risk-auditor", "agentic-actions-auditor"],
+      "agents": []
+    },
+    "design": {
+      "skills": ["impeccable", "no-ui-slop", "uxkin-research", "learn-taste", "break-ui", "accessibility-review", "ux-copy"],
+      "agents": ["impeccable-asset-producer", "impeccable-documenter", "impeccable-finish-reviewer", "impeccable-manual-edit-applier", "impeccable-motion-reviewer"]
+    },
+    "motion": {
+      "skills": ["emil-design-eng", "animate", "review-animations", "improve-animations", "remove-animations", "choreograph", "animation-vocabulary", "animation-performance", "gestures", "find-animation-opportunities"],
+      "agents": []
+    },
+    "web": {
+      "skills": ["web-design-guidelines", "fix-layout-shift", "pick-ui-library", "prototype"],
+      "agents": []
+    },
+    "taste": {
+      "_note": "38 MB of licensed stand-in photos: only for marketing sites",
+      "skills": ["design-taste-frontend"],
+      "agents": []
+    },
+    "rust": {
+      "skills": ["rust-review", "cargo-fuzz"],
+      "agents": []
+    },
+    "apple": {
+      "skills": ["apple-design", "mobile-native", "ios-design-guidelines", "ipados-design-guidelines", "watchos-design-guidelines", "ios-flows", "ios-screens", "ios-review", "mobile-ios-design"],
+      "agents": []
+    },
+    "macos": {
+      "skills": ["apple-design", "macos-design-guidelines"],
+      "agents": []
+    },
+    "swift": {
+      "skills": ["write-swift", "swiftui-expert-skill", "swiftui-pro", "swift-concurrency-expert", "swiftui-performance-audit", "swiftui-ui-patterns", "swiftui-view-refactor"],
+      "agents": []
+    },
+    "nextjs": {
+      "skills": ["vercel-react-best-practices", "vercel-composition-patterns"],
+      "agents": []
+    },
+    "python": {
+      "skills": ["modern-python"],
+      "agents": []
+    },
+    "homeassistant": {
+      "skills": ["ha-integration-knowledge", "ha-review", "ha-quality-scale-verify", "home-assistant-best-practices"],
+      "agents": []
+    }
+  },
+  "routing": [
+    { "when": "Reviewing a diff or PR before merge", "use": "code-review + differential-review (security-focused); add the stack reviewer (rust-review, ha-review, swiftui-pro, vercel-react-best-practices)", "needs": ["code-review"] },
+    { "when": "Any change touching auth, network input, secrets, IPC, file paths, crypto or dependencies", "use": "security-audit (focused mode) + sharp-edges; confirm findings with fp-check before reporting", "needs": ["security-audit"] },
+    { "when": "A bug or vulnerability was found", "use": "variant-analysis to find the same pattern elsewhere", "needs": ["variant-analysis"] },
+    { "when": "Mapping the attack surface", "use": "entry-point-analyzer", "needs": ["entry-point-analyzer"] },
+    { "when": "Adding or bumping dependencies", "use": "supply-chain-risk-auditor", "needs": ["supply-chain-risk-auditor"] },
+    { "when": "Editing GitHub Actions, especially ones that run AI agents", "use": "agentic-actions-auditor", "needs": ["agentic-actions-auditor"] },
+    { "when": "Full audit / critique / improvement pass", "use": "repo-audit (orchestrates the rest)", "needs": ["repo-audit"] },
+    { "when": "Choosing or recording a technical decision", "use": "architecture", "needs": ["architecture"] },
+    { "when": "Deciding what to refactor or clean up", "use": "tech-debt", "needs": ["tech-debt"] },
+    { "when": "Planning or judging tests", "use": "testing-strategy; property-based-testing for parsers/serialisers/state machines; mutation-testing to check tests can fail", "needs": ["testing-strategy"] },
+    { "when": "Rust: unsafe, async, FFI, parsing untrusted input", "use": "rust-review; cargo-fuzz for parsers and protocol code", "needs": ["rust-review"] },
+    { "when": "Writing or reviewing Swift / SwiftUI", "use": "write-swift while writing; swiftui-expert-skill or swiftui-pro for review; swift-concurrency-expert; swiftui-performance-audit", "needs": ["swiftui-pro"] },
+    { "when": "React / Next.js components and data fetching", "use": "vercel-react-best-practices, vercel-composition-patterns", "needs": ["vercel-react-best-practices"] },
+    { "when": "Python tooling, packaging, typing", "use": "modern-python", "needs": ["modern-python"] },
+    { "when": "Home Assistant integration code", "use": "ha-integration-knowledge, ha-review, ha-quality-scale-verify; home-assistant-best-practices for automations/config", "needs": ["ha-integration-knowledge"] },
+    { "when": "Any code change (always on)", "use": "Ponytail rules below: smallest complete change; ponytail-review on diffs, ponytail-audit / ponytail-debt for bloat", "needs": ["ponytail"] },
+    { "when": "Building or reshaping UI", "use": "impeccable (shape → craft → polish) with no-ui-slop; uxkin-research for real-app references; learn-taste to capture what the user likes", "needs": ["impeccable"] },
+    { "when": "Marketing / company web pages", "use": "design-taste-frontend (its checker gate must pass), plus impeccable", "needs": ["design-taste-frontend"] },
+    { "when": "iPhone, iPad, Watch screens and flows", "use": "apple-design + ios/ipados/watchos-design-guidelines; ios-screens and ios-flows to design, ios-review to check; mobile-native, mobile-ios-design", "needs": ["apple-design", "ios-review"] },
+    { "when": "macOS app UI", "use": "apple-design + macos-design-guidelines", "needs": ["macos-design-guidelines"] },
+    { "when": "Motion, transitions, gestures", "use": "emil-design-eng for principles; animate / choreograph to build; review-animations and animation-performance to check; remove-animations for reduced motion", "needs": ["emil-design-eng"] },
+    { "when": "Web UI review and layout", "use": "web-design-guidelines, fix-layout-shift; pick-ui-library before adding a UI dependency", "needs": ["web-design-guidelines"] },
+    { "when": "Critiquing or auditing existing UI", "use": "impeccable critique/audit (its finish-reviewer agent did not see the build) + break-ui with worst-case data + accessibility-review; on motion add review-animations", "needs": ["impeccable"] },
+    { "when": "Interface text, errors, empty states", "use": "ux-copy", "needs": ["ux-copy"] },
+    { "when": "A task keeps needing knowledge no skill here covers", "use": "skill-scout (finds and audits; never installs)", "needs": ["skill-scout"] }
+  ]
+}

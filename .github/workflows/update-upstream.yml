@@ -1,0 +1,25 @@
+# Monthly: move tracked upstream skills (Impeccable, Anthropic) to their latest version via PR.
+name: update upstream skills
+
+on:
+  schedule:
+    - cron: "41 4 1 * *"
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/vendor.py --update
+      - run: python3 scripts/check.py
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/update-upstream-skills
+          delete-branch: true
+          commit-message: "chore: update vendored upstream skills"
+          title: "chore: update vendored upstream skills"
+          body: Bumps tracked sources in `sources.json`. Review the diff of each SKILL.md before merging; merging propagates to every consumer repo.

@@ -1,0 +1,58 @@
+{
+  "_comment": "Repos that install the shared skills and the sets each one gets (mirrors their .fogar-skills.json).",
+  "fogarhome/fogar-agent": [
+    "ponytail",
+    "review",
+    "security",
+    "rust",
+    "design",
+    "motion",
+    "macos"
+  ],
+  "fogarhome/fogar-gateway": [
+    "ponytail",
+    "review",
+    "security",
+    "python",
+    "design",
+    "web"
+  ],
+  "fogarhome/fogar-home-assistant": [
+    "ponytail",
+    "review",
+    "security",
+    "homeassistant",
+    "python"
+  ],
+  "fogarhome/fogar-landing": [
+    "ponytail",
+    "review",
+    "security",
+    "nextjs",
+    "design",
+    "motion",
+    "web",
+    "taste"
+  ],
+  "fogarhome/fogar-tv": [
+    "ponytail",
+    "review",
+    "security",
+    "design",
+    "motion",
+    "web"
+  ],
+  "fogarhome/fogar-brand": [
+    "review",
+    "design"
+  ],
+  "fogarhome/days": [
+    "ponytail",
+    "review",
+    "security",
+    "swift",
+    "apple",
+    "design",
+    "motion"
+  ]
+}

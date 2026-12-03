@@ -1,0 +1,520 @@
+{
+  "_comment": "Upstream origin of every vendored skill/agent. scripts/vendor.py re-copies them; entries with track=null are frozen copies.",
+  "sources": [
+    {
+      "repo": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0",
+      "track": "main",
+      "ref": "69b9fe284c5f6566bb6766bb6c87e6ee12ea0ce5",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "plugin/skills/impeccable",
+          "name": "impeccable"
+        },
+        {
+          "kind": "agent",
+          "path": "plugin/agents/impeccable-asset-producer.md",
+          "name": "impeccable-asset-producer"
+        },
+        {
+          "kind": "agent",
+          "path": "plugin/agents/impeccable-documenter.md",
+          "name": "impeccable-documenter"
+        },
+        {
+          "kind": "agent",
+          "path": "plugin/agents/impeccable-finish-reviewer.md",
+          "name": "impeccable-finish-reviewer"
+        },
+        {
+          "kind": "agent",
+          "path": "plugin/agents/impeccable-manual-edit-applier.md",
+          "name": "impeccable-manual-edit-applier"
+        },
+        {
+          "kind": "agent",
+          "path": "plugin/agents/impeccable-motion-reviewer.md",
+          "name": "impeccable-motion-reviewer"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "track": "main",
+      "ref": "7c79abd1e3d642ae1c56c128d65c9e818d121c33",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "design/skills/accessibility-review",
+          "name": "accessibility-review"
+        },
+        {
+          "kind": "skill",
+          "path": "design/skills/ux-copy",
+          "name": "ux-copy"
+        },
+        {
+          "kind": "skill",
+          "path": "engineering/skills/code-review",
+          "name": "code-review"
+        },
+        {
+          "kind": "skill",
+          "path": "engineering/skills/architecture",
+          "name": "architecture"
+        },
+        {
+          "kind": "skill",
+          "path": "engineering/skills/tech-debt",
+          "name": "tech-debt"
+        },
+        {
+          "kind": "skill",
+          "path": "engineering/skills/testing-strategy",
+          "name": "testing-strategy"
+        }
+      ]
+    },
+    {
+      "repo": "local:fogarhome/fogar-agent/.claude/skills/security-audit",
+      "license": "MIT (Cloudflare, Inc.)",
+      "track": null,
+      "ref": "42bfafc",
+      "license_file": null,
+      "items": [
+        {
+          "kind": "skill",
+          "path": "security-audit",
+          "name": "security-audit"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/trailofbits/skills",
+      "license": "CC-BY-SA-4.0",
+      "track": "main",
+      "ref": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "plugins/differential-review/skills/differential-review",
+          "name": "differential-review"
+        },
+        {
+          "kind": "skill",
+          "path": "plugins/sharp-edges/skills/sharp-edges",
+          "name": "sharp-edges"
+        },
+        {
+          "kind": "skill",
+          "path": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor",
+          "name": "supply-chain-risk-auditor"
+        },
+        {
+          "kind": "skill",
+          "path": "plugins/agentic-actions-auditor/skills/agentic-actions-auditor",
+          "name": "agentic-actions-auditor"
+        },
+        {
+          "kind": "skill",
+          "path": "plugins/fp-check/skills/fp-check",
+          "name": "fp-check"
+        },
+        {
+          "kind": "skill",
+          "path": "plugins/variant-analysis/skills/variant-analysis",
+          "name": "variant-analysis"
+        },
+        {
+          "kind": "skill",
+          "path": "plugins/entry-point-analyzer/skills/entry-point-analyzer",
+          "name": "entry-point-analyzer"
+        },
+        {
+          "kind": "skill",
+          "path": "plugins/property-based-testing/skills/property-based-testing",
+          "name": "property-based-testing"
+        },
+        {
+          "kind": "skill",
+          "path": "plugins/mutation-testing/skills/mutation-testing",
+          "name": "mutation-testing"
+        },
+        {
+          "kind": "skill",
+          "path": "plugins/rust-review/skills/rust-review",
+          "name": "rust-review"
+        },
+        {
+          "kind": "skill",
+          "path": "plugins/modern-python/skills/modern-python",
+          "name": "modern-python"
+        },
+        {
+          "kind": "skill",
+          "path": "plugins/testing-handbook-skills/skills/cargo-fuzz",
+          "name": "cargo-fuzz"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/AvdLee/SwiftUI-Agent-Skill",
+      "license": "MIT",
+      "track": "main",
+      "ref": "62bd760f005093d1e2e4de5db156e456a5f96400",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "skills/swiftui-expert-skill",
+          "name": "swiftui-expert-skill"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/twostraws/SwiftUI-Agent-Skill",
+      "license": "MIT",
+      "track": "main",
+      "ref": "f2920b63995263f57b3e198674e89a602efba6d2",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "swiftui-pro",
+          "name": "swiftui-pro"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/Dimillian/Skills",
+      "license": "MIT",
+      "track": "main",
+      "ref": "05ba982bfeb0d77d3c97d4542b0ee15034d05f84",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "swift-concurrency-expert",
+          "name": "swift-concurrency-expert"
+        },
+        {
+          "kind": "skill",
+          "path": "swiftui-performance-audit",
+          "name": "swiftui-performance-audit"
+        },
+        {
+          "kind": "skill",
+          "path": "swiftui-ui-patterns",
+          "name": "swiftui-ui-patterns"
+        },
+        {
+          "kind": "skill",
+          "path": "swiftui-view-refactor",
+          "name": "swiftui-view-refactor"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/vercel-labs/agent-skills",
+      "license": "MIT (stated in README; no LICENSE file)",
+      "track": "main",
+      "ref": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "license_file": null,
+      "items": [
+        {
+          "kind": "skill",
+          "path": "skills/react-best-practices",
+          "name": "vercel-react-best-practices"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/composition-patterns",
+          "name": "vercel-composition-patterns"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/web-design-guidelines",
+          "name": "web-design-guidelines"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/home-assistant/core",
+      "license": "Apache-2.0",
+      "track": "dev",
+      "ref": "a6f63e6fc49edb3dbd27012d5e2ce211c9f01eb4",
+      "license_file": "LICENSE.md",
+      "items": [
+        {
+          "kind": "skill",
+          "path": ".claude/skills/ha-integration-knowledge",
+          "name": "ha-integration-knowledge"
+        },
+        {
+          "kind": "skill",
+          "path": ".claude/skills/ha-review",
+          "name": "ha-review"
+        },
+        {
+          "kind": "skill",
+          "path": ".claude/skills/ha-quality-scale-verify",
+          "name": "ha-quality-scale-verify"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/homeassistant-ai/skills",
+      "license": "MIT",
+      "track": "main",
+      "ref": "ba5f27a595984f6d8308e1eb6ee756edb749467f",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "skills/home-assistant-best-practices",
+          "name": "home-assistant-best-practices"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/DietrichGebert/ponytail",
+      "license": "MIT",
+      "track": "main",
+      "ref": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "skills/ponytail",
+          "name": "ponytail"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/ponytail-review",
+          "name": "ponytail-review"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/ponytail-audit",
+          "name": "ponytail-audit"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/ponytail-debt",
+          "name": "ponytail-debt"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/ponytail-gain",
+          "name": "ponytail-gain"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/ponytail-help",
+          "name": "ponytail-help"
+        },
+        {
+          "kind": "rules",
+          "path": "AGENTS.md",
+          "name": "ponytail"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "license": "MIT",
+      "track": "main",
+      "ref": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "skills/taste-skill",
+          "name": "design-taste-frontend"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/emilkowalski/skills",
+      "license": "MIT",
+      "track": "main",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "skills/emil-design-eng",
+          "name": "emil-design-eng"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/animate",
+          "name": "animate"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/review-animations",
+          "name": "review-animations"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/improve-animations",
+          "name": "improve-animations"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/remove-animations",
+          "name": "remove-animations"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/choreograph",
+          "name": "choreograph"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/animation-vocabulary",
+          "name": "animation-vocabulary"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/animation-performance",
+          "name": "animation-performance"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/gestures",
+          "name": "gestures"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/find-animation-opportunities",
+          "name": "find-animation-opportunities"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/fix-layout-shift",
+          "name": "fix-layout-shift"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/break-ui",
+          "name": "break-ui"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/learn-taste",
+          "name": "learn-taste"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/pick-ui-library",
+          "name": "pick-ui-library"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/prototype",
+          "name": "prototype"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/apple-design",
+          "name": "apple-design"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/write-swift",
+          "name": "write-swift"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/mobile-native",
+          "name": "mobile-native"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/ehmo/platform-design-skills",
+      "license": "MIT",
+      "track": "main",
+      "ref": "38dad6e1e3c7f0c430a87903b3237f52922e0f4c",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "skills/ios",
+          "name": "ios-design-guidelines"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/ipados",
+          "name": "ipados-design-guidelines"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/watchos",
+          "name": "watchos-design-guidelines"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/macos",
+          "name": "macos-design-guidelines"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/uxkin/agent",
+      "license": "MIT",
+      "track": null,
+      "ref": "0c44dd6e44f565643fcf45339fce19d0696f9b8c",
+      "license_file": "LICENSE",
+      "_note": "frozen at the commit pinned by the buildwithclaude marketplace (what is installed on the Mac); HEAD moved the iOS plugin out",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "plugins/mobile-app-design/skills/ios-flows",
+          "name": "ios-flows"
+        },
+        {
+          "kind": "skill",
+          "path": "plugins/mobile-app-design/skills/ios-review",
+          "name": "ios-review"
+        },
+        {
+          "kind": "skill",
+          "path": "plugins/mobile-app-design/skills/ios-screens",
+          "name": "ios-screens"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/no-ui-slop",
+          "name": "no-ui-slop"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/uxkin-research",
+          "name": "uxkin-research"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "track": "main",
+      "ref": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "plugins/ui-design/skills/mobile-ios-design",
+          "name": "mobile-ios-design"
+        }
+      ]
+    }
+  ]
+}
