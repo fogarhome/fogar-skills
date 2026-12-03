@@ -5,9 +5,10 @@
     "review",
     "security",
     "rust",
+    "swift",
+    "macos",
     "design",
-    "motion",
-    "macos"
+    "motion"
   ],
   "fogarhome/fogar-gateway": [
     "ponytail",
