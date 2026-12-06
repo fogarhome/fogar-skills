@@ -5,15 +5,36 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 scripts/check.py
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -I scripts/check.py
       - name: Dry-run install into an empty repo
         run: |
           mkdir /tmp/probe && git -C /tmp/probe init -q
-          python3 scripts/install.py --target /tmp/probe
+          python3 -I scripts/install.py --target /tmp/probe
           test -f /tmp/probe/.claude/skills/code-review/SKILL.md
           grep -q "BEGIN:fogar-skills" /tmp/probe/AGENTS.md
+
+  # Required check of the main ruleset (fogarhome standard): passes only if every job above passes.
+  test:
+    runs-on: ubuntu-latest
+    needs: [check]
+    if: always()
+    steps:
+      - name: Require all jobs to succeed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success")' <<< "$NEEDS"
