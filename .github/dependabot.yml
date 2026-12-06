@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # One PR per week, grouped. The repo has no package dependencies, only GitHub Actions.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3 # skip versions published less than 3 days ago
+    groups:
+      actions:
+        patterns: ["*"]
