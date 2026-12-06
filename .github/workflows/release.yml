@@ -1,0 +1,25 @@
+# Shared fogarhome release (fogarhome/.github): version, CHANGELOG, tag and GitHub Release with
+# fogar-skills-<version>.tar.gz (the tracked files), SHA256SUMS and a provenance attestation.
+# Consumers still sync from main (sync.yml); the release is a verifiable snapshot of the catalogue.
+name: release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  release:
+    uses: fogarhome/.github/.github/workflows/release.yml@main
+    # The release environment secrets (bot key) only reach a workflow from another repo this way.
+    secrets: inherit
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      build: >-
+        mkdir -p dist &&
+        git ls-files -z | tar --null -T - -czf "dist/fogar-skills-$VERSION.tar.gz" --transform "s,^,fogar-skills-$VERSION/,"
