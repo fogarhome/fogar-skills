@@ -8,7 +8,8 @@
     },
     "review": {
       "skills": ["repo-audit", "code-review", "architecture", "tech-debt", "testing-strategy", "property-based-testing", "mutation-testing", "skill-scout"],
-      "agents": []
+      "agents": [],
+      "rules": ["english"]
     },
     "security": {
       "skills": ["security-audit", "differential-review", "sharp-edges", "entry-point-analyzer", "variant-analysis", "fp-check", "supply-chain-risk-auditor", "agentic-actions-auditor"],
@@ -77,6 +78,7 @@
     { "when": "Python tooling, packaging, typing", "use": "modern-python", "needs": ["modern-python"] },
     { "when": "Home Assistant integration code", "use": "ha-integration-knowledge, ha-review, ha-quality-scale-verify; home-assistant-best-practices for automations/config", "needs": ["ha-integration-knowledge"] },
     { "when": "Any code change (always on)", "use": "Ponytail rules below: smallest complete change; ponytail-review on diffs, ponytail-audit / ponytail-debt for bloat", "needs": ["ponytail"] },
+    { "when": "Writing anything in the repo (always on)", "use": "English rule below: docs, comments, logs, errors, commits, PRs and issues in English; only i18n translations stay in other languages", "needs": ["code-review"] },
     { "when": "Building or reshaping UI", "use": "impeccable (shape → craft → polish) with no-ui-slop; uxkin-research for real-app references; learn-taste to capture what the user likes", "needs": ["impeccable"] },
     { "when": "Marketing / company web pages", "use": "design-taste-frontend (its checker gate must pass), plus impeccable", "needs": ["design-taste-frontend"] },
     { "when": "iPhone, iPad, Watch screens and flows", "use": "apple-design + ios/ipados/watchos-design-guidelines; ios-screens and ios-flows to design, ios-review to check; mobile-native, mobile-ios-design", "needs": ["apple-design", "ios-review"] },

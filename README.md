@@ -10,7 +10,7 @@ workflow in each consumer opens a PR when something here changes.
 | Set | Skills | For |
 |---|---|---|
 | `ponytail` | Ponytail's 6 skills + its always-on rules in `AGENTS.md` | every code repo |
-| `review` | `repo-audit`, `code-review`, `architecture`, `tech-debt`, `testing-strategy`, `property-based-testing`, `mutation-testing`, `skill-scout` | every repo |
+| `review` | `repo-audit`, `code-review`, `architecture`, `tech-debt`, `testing-strategy`, `property-based-testing`, `mutation-testing`, `skill-scout` + the always-on English rule in `AGENTS.md` | every repo |
 | `security` | `security-audit`, `differential-review`, `sharp-edges`, `entry-point-analyzer`, `variant-analysis`, `fp-check`, `supply-chain-risk-auditor`, `agentic-actions-auditor` | every code repo |
 | `design` | `impeccable` (+5 subagents), `no-ui-slop`, `uxkin-research`, `learn-taste`, `break-ui`, `accessibility-review`, `ux-copy` | repos with UI |
 | `motion` | Emil Kowalski's motion skills (`emil-design-eng`, `animate`, `review-animations`, `choreograph`…) | repos with UI |

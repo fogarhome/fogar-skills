@@ -6,7 +6,7 @@ name: propagate
 on:
   push:
     branches: [main]
-    paths: ["skills/**", "agents/**", "sets.json", "scripts/install.py"]
+    paths: ["skills/**", "agents/**", "rules/**", "sets.json", "scripts/install.py"]
   workflow_dispatch:
 
 jobs:
