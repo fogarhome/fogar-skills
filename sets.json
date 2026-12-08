@@ -15,7 +15,7 @@
       "agents": []
     },
     "design": {
-      "skills": ["impeccable", "no-ui-slop", "uxkin-research", "learn-taste", "break-ui", "accessibility-review", "ux-copy"],
+      "skills": ["design-flow", "impeccable", "no-ui-slop", "uxkin-research", "learn-taste", "break-ui", "accessibility-review", "ux-copy"],
       "agents": ["impeccable-asset-producer", "impeccable-documenter", "impeccable-finish-reviewer", "impeccable-manual-edit-applier", "impeccable-motion-reviewer"]
     },
     "motion": {
@@ -77,6 +77,7 @@
     { "when": "Python tooling, packaging, typing", "use": "modern-python", "needs": ["modern-python"] },
     { "when": "Home Assistant integration code", "use": "ha-integration-knowledge, ha-review, ha-quality-scale-verify; home-assistant-best-practices for automations/config", "needs": ["ha-integration-knowledge"] },
     { "when": "Any code change (always on)", "use": "Ponytail rules below: smallest complete change; ponytail-review on diffs, ponytail-audit / ponytail-debt for bloat", "needs": ["ponytail"] },
+    { "when": "Designing a new UI piece or a visible change to one", "use": "design-flow: diverge into real prototypes, critique with fixed lenses, the human chooses in a review room, then distil and build", "needs": ["design-flow"] },
     { "when": "Building or reshaping UI", "use": "impeccable (shape → craft → polish) with no-ui-slop; uxkin-research for real-app references; learn-taste to capture what the user likes", "needs": ["impeccable"] },
     { "when": "Marketing / company web pages", "use": "design-taste-frontend (its checker gate must pass), plus impeccable", "needs": ["design-taste-frontend"] },
     { "when": "iPhone, iPad, Watch screens and flows", "use": "apple-design + ios/ipados/watchos-design-guidelines; ios-screens and ios-flows to design, ios-review to check; mobile-native, mobile-ios-design", "needs": ["apple-design", "ios-review"] },
