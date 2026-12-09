@@ -12,13 +12,13 @@ workflow in each consumer opens a PR when something here changes.
 | `ponytail` | Ponytail's 6 skills + its always-on rules in `AGENTS.md` | every code repo |
 | `review` | `repo-audit`, `code-review`, `architecture`, `tech-debt`, `testing-strategy`, `property-based-testing`, `mutation-testing`, `skill-scout` | every repo |
 | `security` | `security-audit`, `differential-review`, `sharp-edges`, `entry-point-analyzer`, `variant-analysis`, `fp-check`, `supply-chain-risk-auditor`, `agentic-actions-auditor` | every code repo |
-| `design` | `impeccable` (+5 subagents), `no-ui-slop`, `uxkin-research`, `learn-taste`, `break-ui`, `accessibility-review`, `ux-copy` | repos with UI |
+| `design` | `design-flow` (the one flow for designing UI: prototypes, critics, the human chooses), `impeccable` (+5 subagents), `no-ui-slop`, `uxkin-research`, `learn-taste`, `break-ui`, `accessibility-review`, `ux-copy` | repos with UI |
 | `motion` | Emil Kowalski's motion skills (`emil-design-eng`, `animate`, `review-animations`, `choreograph`…) | repos with UI |
 | `web` · `taste` | `web-design-guidelines`, `fix-layout-shift`, `pick-ui-library`, `prototype` · taste-skill (38 MB, marketing sites only) | web UIs |
 | `apple` · `macos` · `swift` | Apple HIG (ehmo), UXKIN iOS flows/screens/review, `apple-design`, `mobile-native` · macOS HIG · `write-swift`, SwiftUI experts | days, fogar-agent |
 | `rust` · `nextjs` · `python` · `homeassistant` | stack reviewers and experts (see `sets.json`) | per stack, see `consumers.json` |
 
-`repo-audit` (one prioritised audit that orchestrates the others) and `skill-scout` (find, audit and propose new skills; never installs) are ours. Every third-party skill is audited before entering a set: see `VETTING.md`. The rest are vendored
+`repo-audit` (one prioritised audit that orchestrates the others), `design-flow` (how every Fogar interface is designed) and `skill-scout` (find, audit and propose new skills; never installs) are ours. Every third-party skill is audited before entering a set: see `VETTING.md`. The rest are vendored
 from upstream (see `sources.json` and each skill's `UPSTREAM` file).
 
 ## What a consumer repo gets
