@@ -17,9 +17,9 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: fogarhome/fogar-skills
           ref: ${{ inputs.ref }}
@@ -31,7 +31,7 @@ jobs:
           python3 .fogar-skills-src/scripts/install.py --target . --central-ref "$ref"
           rm -rf .fogar-skills-src
 
-      - uses: peter-evans/create-pull-request@v7
+      - uses: peter-evans/create-pull-request@v8
         with:
           branch: chore/fogar-skills-sync
           delete-branch: true
