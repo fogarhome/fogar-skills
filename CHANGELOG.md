@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.0](https://github.com/fogarhome/fogar-skills/compare/v1.1.0...v1.2.0) (2026-12-15)
+
+### Features
+
+* always-on English rule for every repo (review set) ([045d4df](https://github.com/fogarhome/fogar-skills/commit/045d4df526f7bcd2fb974174cfe5504ea60d6a82))
+
 ## [1.1.0](https://github.com/fogarhome/fogar-skills/compare/v1.0.0...v1.1.0) (2026-12-09)
 
 ### Features
