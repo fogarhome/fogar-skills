@@ -45,4 +45,34 @@ Verdicts: **adopt** · **adopt with conditions** · **reject**.
 | trailofbits `static-analysis` (semgrep/codeql) | Needs tool setup in CI first; next round. |
 | Rust skills from skills.sh (several) | Unknown authors, no advantage over fogar-agent's own `fogar-*` skills plus Trail of Bits `rust-review`. |
 
+## 2026-12-24 — iOS set
+
+Need: `days` already uses Swift Testing, Swift Charts, HealthKit, WidgetKit, ActivityKit and the
+keychain, and no skill covered them. Checked: licence, `vet.py`, every `SKILL.md` read in full,
+references scanned for remote or hidden instructions. Not done: a trial run on a real task (`skill-scout` §3.6).
+
+### Adopted
+
+| Skill(s) | Source @ commit | Licence | Scripts | Notes |
+|---|---|---|---|---|
+| swift-testing-pro | twostraws/Swift-Testing-Agent-Skill @ 2d6bba14 | MIT | 0 | clean. Its nested plugin copy (`skills/`, `.claude-plugin/`) is ignored: same content twice. |
+| ios-accessibility | dadederk/iOS-Accessibility-Agent-Skill @ dcc3a36c | MIT | 0 | clean. External links are further reading; nothing is fetched at run time. |
+| swiftui-liquid-glass | FloWritesCode/fwc-swiftui-skills @ 37a29236 | MIT | 0 | clean |
+| swift-charts-specialist, healthkit-specialist, healthkit-whats-new-27, widgetkit-specialist, activitykit-specialist | CarolaneLFBV/apple-framework-skills @ c275c0df | Apache-2.0 | 0 | HIGH hits are the word "keychain". The `curl` in activitykit documents testing pushes against Apple's sandbox. Written against the Xcode 27.2 SDK; community work, not Apple's. |
+| keychain-cryptokit-specialist | CarolaneLFBV/apple-framework-skills @ c275c0df | Apache-2.0 | 0 | All HIGH hits are "keychain": it teaches storing secrets there, never reads any. |
+| native-ios-design (partial) | yapsgg/native-ios-design @ 1e08eb82 | MIT | 0 | clean. **Condition:** frozen partial copy with our own `SKILL.md`: four references and the templates. Left out: its `SKILL.md` (chat-app rules), `layout-and-components.md` (36 pt targets, against its own 44 pt), `performance.md`, `review-checklist.md`. |
+
+### Not adopted
+
+| Skill | Reason |
+|---|---|
+| Apple's own Xcode 27 skills (mirrors: superagents-lab/xcode27-skills and others) | Mirrors carry no licence, so we cannot redistribute them. Use them locally on a Mac: `xcrun agent skills export --output-dir <folder>`. |
+| dpearson2699/swift-ios-skills | PolyForm Perimeter 1.0.0: not one of the licences we accept, and it bars competing products. |
+| wholiver/swiftui-design-skill | Fixed font sizes that ignore Dynamic Type; targets iOS 18. |
+| PasqualeVittoriosi/swift-accessibility-skill | Same job as `ios-accessibility`, 50% larger. |
+| ivan-magda/swift-security-skill | 500 KB; `keychain-cryptokit-specialist` and `security-audit` cover our case. |
+| twostraws SwiftData Pro, n0an App Intents and Background Execution | Sound sources, but `days` does not use those frameworks yet. Audit them when it does. |
+| Anoop-design/apple-dev-skills | Two commits of history and overlaps the ones above. |
+| conorluddy/ios-simulator-skill | 600 KB of scripts that drive the simulator; needs a full script audit. |
+
 Own skills (`repo-audit`, `skill-scout`) are reviewed like code in normal PRs.

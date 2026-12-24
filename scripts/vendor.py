@@ -51,7 +51,7 @@ def main():
                 if item["kind"] == "skill":
                     dest = ROOT / "skills" / item["name"]
                     shutil.rmtree(dest, ignore_errors=True)
-                    shutil.copytree(origin, dest, ignore=shutil.ignore_patterns(".git"))
+                    shutil.copytree(origin, dest, ignore=shutil.ignore_patterns(".git", *item.get("ignore", [])))
                     if lic and not any(dest.glob("LICENSE*")):
                         shutil.copy(lic, dest / "LICENSE")
                     (dest / "UPSTREAM").write_text(
