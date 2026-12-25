@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0](https://github.com/fogarhome/fogar-skills/compare/v1.2.0...v1.3.0) (2026-12-25)
+
+### Features
+
+* **apple:** iOS skills for testing, charts, Health, widgets, glass and accessibility ([a247077](https://github.com/fogarhome/fogar-skills/commit/a2470777213584f38e7460749d52120673b69af8))
+
 ## [1.2.0](https://github.com/fogarhome/fogar-skills/compare/v1.1.0...v1.2.0) (2026-12-15)
 
 ### Features
