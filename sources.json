@@ -515,6 +515,106 @@
           "name": "mobile-ios-design"
         }
       ]
+    },
+    {
+      "repo": "https://github.com/twostraws/Swift-Testing-Agent-Skill",
+      "license": "MIT",
+      "track": "main",
+      "ref": "2d6bba14a3c8bf3694f218b92fffe617c41ae43e",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "swift-testing-pro",
+          "name": "swift-testing-pro",
+          "ignore": [
+            "skills",
+            ".claude-plugin"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/dadederk/iOS-Accessibility-Agent-Skill",
+      "license": "MIT",
+      "track": "main",
+      "ref": "dcc3a36ce1d0099341d545c1af4eb5a8c989bf66",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "ios-accessibility",
+          "name": "ios-accessibility"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/FloWritesCode/fwc-swiftui-skills",
+      "license": "MIT",
+      "track": "main",
+      "ref": "37a292368105538b427b4bda5ceefe166ecfcbfa",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "skills/swiftui-liquid-glass",
+          "name": "swiftui-liquid-glass"
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/CarolaneLFBV/apple-framework-skills",
+      "license": "Apache-2.0",
+      "track": "main",
+      "ref": "c275c0df65f94cf64c4cc5f8bb3454794f7b6b15",
+      "license_file": "LICENSE",
+      "items": [
+        {
+          "kind": "skill",
+          "path": "skills/ui/swift-charts-specialist",
+          "name": "swift-charts-specialist"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/sensors-and-media/healthkit-specialist",
+          "name": "healthkit-specialist"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/sensors-and-media/healthkit-whats-new-27",
+          "name": "healthkit-whats-new-27"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/monetization-and-system/widgetkit-specialist",
+          "name": "widgetkit-specialist"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/monetization-and-system/activitykit-specialist",
+          "name": "activitykit-specialist"
+        },
+        {
+          "kind": "skill",
+          "path": "skills/security-and-identity/keychain-cryptokit-specialist",
+          "name": "keychain-cryptokit-specialist"
+        }
+      ]
+    },
+    {
+      "repo": "local:yapsgg/native-ios-design/skills/native-ios-design",
+      "license": "MIT (YapsGG)",
+      "track": null,
+      "ref": "1e08eb82296264562693a78a559dcfbc91b2f760",
+      "license_file": null,
+      "items": [
+        {
+          "kind": "skill",
+          "path": "native-ios-design",
+          "name": "native-ios-design"
+        }
+      ],
+      "_note": "partial, modified copy: 4 references + templates, with our own SKILL.md; see VETTING.md"
     }
   ]
 }

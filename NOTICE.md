@@ -32,3 +32,18 @@ Exact upstream commits are in `sources.json` and in each skill's `UPSTREAM` file
 | `skills/{ios,ipados,watchos,macos}-design-guidelines/` | ehmo, https://github.com/ehmo/platform-design-skills | MIT |
 | `skills/{ios-flows,ios-screens,ios-review,no-ui-slop,uxkin-research}/` | UXKIN, https://github.com/uxkin/agent | MIT |
 | `skills/mobile-ios-design/` | Seth Hobson, https://github.com/wshobson/agents | MIT |
+
+## Added 2026-12-24 (iOS set)
+
+| Path | Origin | Licence |
+|---|---|---|
+| `skills/swift-testing-pro/` | Paul Hudson, https://github.com/twostraws/Swift-Testing-Agent-Skill | MIT |
+| `skills/ios-accessibility/` | Daniel Devesa Derksen-Staats, https://github.com/dadederk/iOS-Accessibility-Agent-Skill | MIT |
+| `skills/swiftui-liquid-glass/` | FloWritesCode, https://github.com/FloWritesCode/fwc-swiftui-skills | MIT |
+| `skills/{swift-charts,healthkit,widgetkit,activitykit,keychain-cryptokit}-specialist/`, `skills/healthkit-whats-new-27/` | Carolane Lefebvre, https://github.com/CarolaneLFBV/apple-framework-skills | Apache-2.0 |
+| `skills/native-ios-design/` | YapsGG, https://github.com/yapsgg/native-ios-design (partial copy, `SKILL.md` is ours) | MIT |
+
+Upstream NOTICE of apple-framework-skills: "Apple Framework Skills. Copyright 2026 Carolane Lefebvre.
+This product includes Agent Skills written by Carolane Lefebvre. These skills are community-written and
+are not made, sponsored or endorsed by Apple Inc. Apple, Xcode, iOS, iPadOS, macOS, visionOS, watchOS,
+tvOS and Apple Intelligence are trademarks of Apple Inc."

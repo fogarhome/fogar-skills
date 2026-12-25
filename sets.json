@@ -37,7 +37,7 @@
       "agents": []
     },
     "apple": {
-      "skills": ["apple-design", "mobile-native", "ios-design-guidelines", "ipados-design-guidelines", "watchos-design-guidelines", "ios-flows", "ios-screens", "ios-review", "mobile-ios-design"],
+      "skills": ["apple-design", "mobile-native", "ios-design-guidelines", "ipados-design-guidelines", "watchos-design-guidelines", "ios-flows", "ios-screens", "ios-review", "mobile-ios-design", "native-ios-design", "swiftui-liquid-glass", "ios-accessibility", "healthkit-specialist", "healthkit-whats-new-27", "widgetkit-specialist", "activitykit-specialist"],
       "agents": []
     },
     "macos": {
@@ -45,7 +45,7 @@
       "agents": []
     },
     "swift": {
-      "skills": ["write-swift", "swiftui-expert-skill", "swiftui-pro", "swift-concurrency-expert", "swiftui-performance-audit", "swiftui-ui-patterns", "swiftui-view-refactor"],
+      "skills": ["write-swift", "swiftui-expert-skill", "swiftui-pro", "swift-concurrency-expert", "swiftui-performance-audit", "swiftui-ui-patterns", "swiftui-view-refactor", "swift-testing-pro", "swift-charts-specialist", "keychain-cryptokit-specialist"],
       "agents": []
     },
     "nextjs": {
@@ -74,6 +74,13 @@
     { "when": "Planning or judging tests", "use": "testing-strategy; property-based-testing for parsers/serialisers/state machines; mutation-testing to check tests can fail", "needs": ["testing-strategy"] },
     { "when": "Rust: unsafe, async, FFI, parsing untrusted input", "use": "rust-review; cargo-fuzz for parsers and protocol code", "needs": ["rust-review"] },
     { "when": "Writing or reviewing Swift / SwiftUI", "use": "write-swift while writing; swiftui-expert-skill or swiftui-pro for review; swift-concurrency-expert; swiftui-performance-audit", "needs": ["swiftui-pro"] },
+    { "when": "Writing or reviewing Swift tests", "use": "swift-testing-pro (XCTest only for UI and snapshot tests)", "needs": ["swift-testing-pro"] },
+    { "when": "Charts and data drawn in SwiftUI", "use": "swift-charts-specialist", "needs": ["swift-charts-specialist"] },
+    { "when": "Tokens, passwords, keys or biometrics on Apple platforms", "use": "keychain-cryptokit-specialist, then security-audit", "needs": ["keychain-cryptokit-specialist"] },
+    { "when": "Reading or writing Apple Health data", "use": "healthkit-specialist + healthkit-whats-new-27 (limited history changes baselines)", "needs": ["healthkit-specialist"] },
+    { "when": "Widgets, controls, Live Activities, Dynamic Island", "use": "widgetkit-specialist, activitykit-specialist", "needs": ["widgetkit-specialist"] },
+    { "when": "Liquid Glass in SwiftUI", "use": "swiftui-liquid-glass for the API; native-ios-design for where glass belongs, type, colour and icons", "needs": ["swiftui-liquid-glass"] },
+    { "when": "VoiceOver, Dynamic Type and other iOS assistive technologies", "use": "ios-accessibility while building; accessibility-review to audit", "needs": ["ios-accessibility"] },
     { "when": "React / Next.js components and data fetching", "use": "vercel-react-best-practices, vercel-composition-patterns", "needs": ["vercel-react-best-practices"] },
     { "when": "Python tooling, packaging, typing", "use": "modern-python", "needs": ["modern-python"] },
     { "when": "Home Assistant integration code", "use": "ha-integration-knowledge, ha-review, ha-quality-scale-verify; home-assistant-best-practices for automations/config", "needs": ["ha-integration-knowledge"] },
