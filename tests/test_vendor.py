@@ -25,7 +25,8 @@ class VendorTest(unittest.TestCase):
             '[protocol "file"]\n\tallow = always\n'
             "[user]\n\tname = test\n\temail = test@example.invalid\n")
         self.env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": str(self.tmp / "home"),
-                    "GIT_CONFIG_GLOBAL": str(gitconfig), "GIT_CONFIG_NOSYSTEM": "1", "LC_ALL": "C"}
+                    "GIT_CONFIG_GLOBAL": str(gitconfig), "GIT_CONFIG_NOSYSTEM": "1", "LC_ALL": "C",
+                    "GIT_ALLOW_PROTOCOL": "file"}
         self.git("init", "-q", "-b", "main", str(self.up))
         self.write("LICENSE", "fake licence\n")
         self.write("skills/good/SKILL.md", "---\nname: good\ndescription: d\n---\nbody\n")
@@ -70,6 +71,13 @@ class VendorTest(unittest.TestCase):
     def test_link_to_outside_dir_is_refused(self):
         self.link("skills/good/leak", str(self.tmp / "outside"))
         r = self.vendor([{"kind": "skill", "path": "skills/good", "name": "good"}])
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("symbolic link", r.stderr)
+        self.assert_no_marker()
+
+    def test_linked_item_path_is_refused(self):
+        self.link("skills/x", str(self.tmp / "outside"))
+        r = self.vendor([{"kind": "skill", "path": "skills/x", "name": "x"}])
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("symbolic link", r.stderr)
         self.assert_no_marker()
