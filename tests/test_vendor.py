@@ -88,6 +88,16 @@ class VendorTest(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assert_no_marker()
 
+    def test_agent_tools_are_set_from_sources(self):
+        self.write("agents/a.md", "---\nname: a\ntools:\n  - Bash\nmodel: inherit\n---\nbody\n")
+        self.write("agents/b.md", "---\nname: b\ntools: Bash\n---\nbody\n")
+        r = self.vendor([{"kind": "agent", "path": "agents/a.md", "name": "a", "tools": "Read, Edit, Glob, Grep"},
+                         {"kind": "agent", "path": "agents/b.md", "name": "b"}])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual((self.root / "agents/a.md").read_text(),
+                         "---\nname: a\nmodel: inherit\ntools: Read, Edit, Glob, Grep\n---\nbody\n")
+        self.assertEqual((self.root / "agents/b.md").read_text(), "---\nname: b\ntools: Bash\n---\nbody\n")
+
     def test_linked_agent_and_rules_are_refused(self):
         for kind in ("agent", "rules"):
             with self.subTest(kind=kind):

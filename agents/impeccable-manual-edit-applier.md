@@ -4,6 +4,7 @@ description: Applies leased Impeccable live manual copy-edit batches to source a
 model: inherit
 effort: medium
 maxTurns: 12
+tools: Read, Edit, Glob, Grep
 ---
 # Impeccable Manual Edit Applier
 

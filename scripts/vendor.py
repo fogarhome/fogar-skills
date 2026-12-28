@@ -6,6 +6,7 @@
 
 Own skills (listed in sets.json but absent from sources.json) are never touched.
 Frozen sources (track: null) are skipped; edit them in place.
+An agent item with "tools" gets that `tools:` line in its frontmatter on every copy.
 """
 import argparse, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -28,6 +29,20 @@ def no_links(base, rel, ignore=None):
     if links:
         sys.exit(f"refusing to vendor symbolic link {links[0].relative_to(base)}")
     return path
+
+
+def set_tools(md, tools):
+    """Replace the `tools:` entry of an agent's frontmatter with `tools: <tools>`."""
+    text = md.read_text(encoding="utf-8")
+    head, sep, body = text.partition("\n---\n")
+    if not text.startswith("---\n") or not sep:
+        sys.exit(f"{md.name}: no frontmatter to set tools in")
+    lines, skipping = [], False
+    for line in head.split("\n"):
+        skipping = line.startswith("tools:") or (skipping and line[:1] in (" ", "\t", "-"))
+        if not skipping:
+            lines.append(line)
+    md.write_text("\n".join(lines + [f"tools: {tools}"]) + sep + body, encoding="utf-8")
 
 
 def main():
@@ -81,6 +96,8 @@ def main():
                     dest = ROOT / "agents" / f"{item['name']}.md"
                     dest.parent.mkdir(exist_ok=True)
                     shutil.copy(origin, dest)
+                    if item.get("tools"):
+                        set_tools(dest, item["tools"])
             print(f"{src['repo']} @ {sha[:12]}")
 
     if changed:
