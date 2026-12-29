@@ -6,8 +6,9 @@
 
 Own skills (listed in sets.json but absent from sources.json) are never touched.
 Frozen sources (track: null) are skipped; edit them in place.
+An agent item with "tools" gets that `tools:` line in its frontmatter on every copy.
 """
-import argparse, json, shutil, subprocess, sys, tempfile
+import argparse, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,6 +16,33 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def git(*args, cwd=None):
     return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def no_links(base, rel, ignore=None):
+    """base/rel, refusing any symbolic link in its path or in what would be copied from it (never followed)."""
+    path = base / rel
+    links = [] if path.resolve() == path else [path]
+    for d, dirs, files in os.walk(path):  # os.walk does not descend into linked dirs
+        skip = ignore(d, dirs + files) if ignore else set()
+        dirs[:] = [n for n in dirs if n not in skip]
+        links += [Path(d, n) for n in dirs + files if n not in skip and os.path.islink(os.path.join(d, n))]
+    if links:
+        sys.exit(f"refusing to vendor symbolic link {links[0].relative_to(base)}")
+    return path
+
+
+def set_tools(md, tools):
+    """Replace the `tools:` entry of an agent's frontmatter with `tools: <tools>`."""
+    text = md.read_text(encoding="utf-8")
+    head, sep, body = text.partition("\n---\n")
+    if not text.startswith("---\n") or not sep:
+        sys.exit(f"{md.name}: no frontmatter to set tools in")
+    lines, skipping = [], False
+    for line in head.split("\n"):
+        skipping = line.startswith("tools:") or (skipping and line[:1] in (" ", "\t", "-"))
+        if not skipping:
+            lines.append(line)
+    md.write_text("\n".join(lines + [f"tools: {tools}"]) + sep + body, encoding="utf-8")
 
 
 def main():
@@ -43,15 +71,17 @@ def main():
             sha = git("rev-parse", "HEAD", cwd=tmp)
             if sha != src["ref"]:
                 src["ref"], changed = sha, True
-            lic = Path(tmp, src["license_file"]) if src.get("license_file") else None
+            base = Path(tmp).resolve()
+            lic = no_links(base, src["license_file"]) if src.get("license_file") else None
             for item in src["items"]:
-                origin = Path(tmp, item["path"])
+                ignore = shutil.ignore_patterns(".git", *item.get("ignore", []))
+                origin = no_links(base, item["path"], ignore if item["kind"] == "skill" else None)
                 if not origin.exists():
                     sys.exit(f"missing upstream path {item['path']} in {src['repo']}@{sha}")
                 if item["kind"] == "skill":
                     dest = ROOT / "skills" / item["name"]
                     shutil.rmtree(dest, ignore_errors=True)
-                    shutil.copytree(origin, dest, ignore=shutil.ignore_patterns(".git", *item.get("ignore", [])))
+                    shutil.copytree(origin, dest, ignore=ignore)
                     if lic and not any(dest.glob("LICENSE*")):
                         shutil.copy(lic, dest / "LICENSE")
                     (dest / "UPSTREAM").write_text(
@@ -66,6 +96,8 @@ def main():
                     dest = ROOT / "agents" / f"{item['name']}.md"
                     dest.parent.mkdir(exist_ok=True)
                     shutil.copy(origin, dest)
+                    if item.get("tools"):
+                        set_tools(dest, item["tools"])
             print(f"{src['repo']} @ {sha[:12]}")
 
     if changed:

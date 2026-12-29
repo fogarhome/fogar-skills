@@ -15,7 +15,7 @@ jobs:
     env:
       TOKEN: ${{ secrets.FOGAR_SKILLS_DISPATCH_TOKEN }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Dispatch to consumers
         run: |
           if [ -z "$TOKEN" ]; then echo "No FOGAR_SKILLS_DISPATCH_TOKEN; consumers will sync on schedule."; exit 0; fi

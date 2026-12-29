@@ -20,6 +20,8 @@ jobs:
       id-token: write
       attestations: write
     with:
+      # Nothing is committed back to main: the release only pushes the v* tag.
+      commit-assets: ""
       build: >-
         mkdir -p dist &&
         git ls-files -z | tar --null -T - -czf "dist/fogar-skills-$VERSION.tar.gz" --transform "s,^,fogar-skills-$VERSION/,"

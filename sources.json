@@ -31,7 +31,8 @@
         {
           "kind": "agent",
           "path": "plugin/agents/impeccable-manual-edit-applier.md",
-          "name": "impeccable-manual-edit-applier"
+          "name": "impeccable-manual-edit-applier",
+          "tools": "Read, Edit, Glob, Grep"
         },
         {
           "kind": "agent",
